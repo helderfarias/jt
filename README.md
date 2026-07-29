@@ -30,15 +30,4 @@ Inspect JSON Web Tokens directly from your terminal with syntax highlighting, fo
 
 ## Screenshot
 
-> Add your terminal screenshot here
-
-```text
-+--------------------------------+
-| JWT Header                     |
-|                                |
-| {                              |
-|   "alg": "HS256",              |
-|   "typ": "JWT"                 |
-| }                              |
-|                                |
-+--------------------------------+
+![jt JWT Inspector](docs/screenshot.png)
