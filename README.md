@@ -30,4 +30,6 @@ Inspect JSON Web Tokens directly from your terminal with syntax highlighting, fo
 
 ## Screenshot
 
+Interactive terminal interface (`jt -g`):
+
 ![jt JWT Inspector](docs/screenshot.png)
