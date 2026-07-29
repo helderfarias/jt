@@ -81,14 +81,19 @@ func (a *App) Run() error {
 	if raw == "" {
 		status.SetText(" [red]✗ Invalid JWT")
 	} else {
-		parsed, err := jwt.Parse(raw)
-		if err != nil {
+		if extracted := jwt.Extract(raw); extracted == "" {
 			status.SetText(" [red]✗ Invalid JWT")
 		} else {
-			header.SetText(style.Colorize(parsed.Header))
-			payload.SetText(style.Colorize(parsed.Payload))
-			secret.SetText(fmt.Sprintf("%x", parsed.Signature))
-			status.SetText(" [green]✓ Valid JWT[-]")
+			token.SetText(extracted, false)
+			parsed, err := jwt.Parse(extracted)
+			if err != nil {
+				status.SetText(" [red]✗ Invalid JWT")
+			} else {
+				header.SetText(style.Colorize(parsed.Header))
+				payload.SetText(style.Colorize(parsed.Payload))
+				secret.SetText(fmt.Sprintf("%x", parsed.Signature))
+				status.SetText(" [green]✓ Valid JWT[-]")
+			}
 		}
 	}
 
@@ -96,6 +101,6 @@ func (a *App) Run() error {
 		AddText("JT - JWT Terminal Decoder v1.0.0", true, tview.AlignCenter, tcell.ColorGreen)
 
 	return app.SetRoot(frame, true).
-		EnableMouse(false).
+		EnableMouse(true).
 		Run()
 }

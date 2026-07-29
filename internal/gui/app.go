@@ -75,8 +75,10 @@ func (a *App) Run() error {
 	token.SetInputCapture(func(event *tcell.EventKey) *tcell.EventKey {
 		if event.Key() == tcell.KeyBackspace ||
 			event.Key() == tcell.KeyDelete {
-			raw := strings.TrimSpace(token.GetText())
+			extrated := jwt.Extract(token.GetText())
+			raw := strings.TrimSpace(extrated)
 			if raw == "" {
+				token.SetText(extrated, true)
 				header.SetText("")
 				payload.SetText("")
 				status.SetText("")
@@ -85,8 +87,10 @@ func (a *App) Run() error {
 		}
 
 		if event.Key() == tcell.KeyEnter {
-			raw := strings.TrimSpace(token.GetText())
+			extrated := jwt.Extract(token.GetText())
+			raw := strings.TrimSpace(extrated)
 			if raw == "" {
+				token.SetText(extrated, true)
 				header.SetText("")
 				payload.SetText("")
 				status.SetText("")
@@ -99,6 +103,7 @@ func (a *App) Run() error {
 				return event
 			}
 
+			token.SetText(extrated, true)
 			header.SetText(style.Colorize(parsed.Header))
 			payload.SetText(style.Colorize(parsed.Payload))
 			secret.SetText(fmt.Sprintf("%x", parsed.Signature))
